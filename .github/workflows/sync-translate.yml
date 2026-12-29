@@ -18,7 +18,7 @@ concurrency:
 env:
   RUSTDOCTOR_REPOSITORY: SandmeyerX/rustdoctor
   # Pin both references to immutable tags or commit SHAs in the archive repo.
-  RUSTDOCTOR_REF: bac263fe4c4480e00902a7ccd0749d067ff46a69
+  RUSTDOCTOR_REF: 063c60f34941087f82f7a224fc9673184de2b241
   PATCHED_RUSTDOC_URL: https://github.com/SandmeyerX/rust/releases/download/rustdoc-20261228/rustdoc-x86_64-unknown-linux-gnu-20261228.tar.xz
   RUST_TOOLCHAIN: nightly-2026-11-20
   TRANSLATION_BACKEND: openai
