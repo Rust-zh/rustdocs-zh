@@ -1,0 +1,41 @@
+{
+  "format_version": 1,
+  "store_root": "../../",
+  "target": {
+    "manifest_path": "../../target/workspace/serde_json/Cargo.toml",
+    "package": "serde_json",
+    "features": [],
+    "all_features": false,
+    "no_default_features": false,
+    "target_triple": null,
+    "toolchain": null,
+    "rustdoc": null,
+    "target_dir": "../../target",
+    "deps": {
+      "mode": "auto",
+      "explicit": []
+    }
+  },
+  "root_crate_key": "serde_json@1.0.154",
+  "crates": {
+    "serde_json@1.0.154": {
+      "dir": "crates/serde_json/1.0.154/dcbe24a6e109",
+      "role": "root",
+      "active": true,
+      "selected_by": "root",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.154",
+      "package_name": "serde_json",
+      "crate_name": "serde_json",
+      "version": "1.0.154",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "resolved_features": [
+        "default",
+        "std"
+      ],
+      "target_triple": "x86_64-pc-windows-msvc",
+      "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
+      "doc_fingerprint": "sha256:1bb50cc6872e57769236fdd8d5a41cbdbbb40b6a105b937cb34b17069f37bcda",
+      "reexport_crates": []
+    }
+  }
+}

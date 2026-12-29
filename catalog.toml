@@ -1,0 +1,28 @@
+format_version = 1
+
+[[roots]]
+name = "tracing"
+features = ["attributes", "std"]
+all_features = false
+no_default_features = false
+deps = "all"
+version_policy = "0.1.44"
+publish = true
+
+[[roots]]
+name = "secrecy"
+features = []
+all_features = false
+no_default_features = false
+deps = "all"
+version_policy = "0.10.3"
+publish = true
+
+[[roots]]
+name = "serde_json"
+features = []
+all_features = false
+no_default_features = false
+deps = "auto"
+version_policy = "1.0.154"
+publish = true

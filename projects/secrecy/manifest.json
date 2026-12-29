@@ -1,0 +1,58 @@
+{
+  "format_version": 1,
+  "store_root": "../../",
+  "target": {
+    "manifest_path": "../../target/workspace/secrecy/Cargo.toml",
+    "package": "secrecy",
+    "features": [],
+    "all_features": false,
+    "no_default_features": false,
+    "target_triple": null,
+    "toolchain": null,
+    "rustdoc": null,
+    "target_dir": "../../target",
+    "deps": {
+      "mode": "all",
+      "explicit": []
+    }
+  },
+  "root_crate_key": "secrecy@0.10.3",
+  "crates": {
+    "secrecy@0.10.3": {
+      "dir": "crates/secrecy/0.10.3/20cbbfd38fbc",
+      "role": "root",
+      "active": true,
+      "selected_by": "root",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#secrecy@0.10.3",
+      "package_name": "secrecy",
+      "crate_name": "secrecy",
+      "version": "0.10.3",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "resolved_features": [],
+      "target_triple": "x86_64-pc-windows-msvc",
+      "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
+      "doc_fingerprint": "sha256:6b52658446e3077f6add24c87cde12c74b6ea49c8c08e7542938f2407f34c114",
+      "reexport_crates": [
+        "zeroize"
+      ]
+    },
+    "zeroize@1.9.2": {
+      "dir": "crates/zeroize/1.9.2/43dfdbf743cd",
+      "role": "dep",
+      "active": true,
+      "selected_by": "all",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#zeroize@1.9.2",
+      "package_name": "zeroize",
+      "crate_name": "zeroize",
+      "version": "1.9.2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "resolved_features": [
+        "alloc"
+      ],
+      "target_triple": "x86_64-pc-windows-msvc",
+      "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
+      "doc_fingerprint": "sha256:5ef59b89807782e344cc612ea3f9c436e3c55dafcbd0dbf4be585386d751bc5e",
+      "reexport_crates": []
+    }
+  }
+}

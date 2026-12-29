@@ -1,0 +1,201 @@
+{
+  "format_version": 1,
+  "store_root": "../../",
+  "target": {
+    "manifest_path": "../../target/workspace/tracing/Cargo.toml",
+    "package": "tracing",
+    "features": [
+      "attributes",
+      "std"
+    ],
+    "all_features": false,
+    "no_default_features": false,
+    "target_triple": null,
+    "toolchain": null,
+    "rustdoc": null,
+    "target_dir": "../../target",
+    "deps": {
+      "mode": "all",
+      "explicit": []
+    }
+  },
+  "root_crate_key": "tracing@0.1.44",
+  "crates": {
+    "once_cell@1.21.4": {
+      "dir": "crates/once_cell/1.21.4/c601b3911e0b",
+      "role": "dep",
+      "active": true,
+      "selected_by": "all",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#once_cell@1.21.4",
+      "package_name": "once_cell",
+      "crate_name": "once_cell",
+      "version": "1.21.4",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "resolved_features": [
+        "alloc",
+        "default",
+        "race",
+        "std"
+      ],
+      "target_triple": "x86_64-pc-windows-msvc",
+      "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
+      "doc_fingerprint": "sha256:867c02dafec448b8cbf42e8aefcd44ec3f137d278f0096981db189c8a05ea560",
+      "reexport_crates": []
+    },
+    "pin_project_lite@0.2.17": {
+      "dir": "crates/pin_project_lite/0.2.17/20cbbfd38fbc",
+      "role": "dep",
+      "active": true,
+      "selected_by": "all",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#pin-project-lite@0.2.17",
+      "package_name": "pin-project-lite",
+      "crate_name": "pin_project_lite",
+      "version": "0.2.17",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "resolved_features": [],
+      "target_triple": "x86_64-pc-windows-msvc",
+      "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
+      "doc_fingerprint": "sha256:2f6e366e3b6f7b9c78291fe97a3f0ba8e8200394418ded2e6a05b28b8f395214",
+      "reexport_crates": []
+    },
+    "proc_macro2@1.0.107": {
+      "dir": "crates/proc_macro2/1.0.107/f3eb939f06a6",
+      "role": "dep",
+      "active": true,
+      "selected_by": "all",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.107",
+      "package_name": "proc-macro2",
+      "crate_name": "proc_macro2",
+      "version": "1.0.107",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "resolved_features": [
+        "default",
+        "proc-macro"
+      ],
+      "target_triple": "x86_64-pc-windows-msvc",
+      "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
+      "doc_fingerprint": "sha256:317d6f82a3ceb8bdfd4f2caa27e84a3506d0a94dacdd4313b3194c37f5beaef1",
+      "reexport_crates": []
+    },
+    "quote@1.0.47": {
+      "dir": "crates/quote/1.0.47/f3eb939f06a6",
+      "role": "dep",
+      "active": true,
+      "selected_by": "all",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#quote@1.0.47",
+      "package_name": "quote",
+      "crate_name": "quote",
+      "version": "1.0.47",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "resolved_features": [
+        "default",
+        "proc-macro"
+      ],
+      "target_triple": "x86_64-pc-windows-msvc",
+      "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
+      "doc_fingerprint": "sha256:86c9364771db0e08b676528acffc8b906c94d98516c625bec0f235255e36d85a",
+      "reexport_crates": []
+    },
+    "syn@2.0.119": {
+      "dir": "crates/syn/2.0.119/bff3f39dea08",
+      "role": "dep",
+      "active": true,
+      "selected_by": "all",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#syn@2.0.119",
+      "package_name": "syn",
+      "crate_name": "syn",
+      "version": "2.0.119",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "resolved_features": [
+        "clone-impls",
+        "extra-traits",
+        "full",
+        "parsing",
+        "printing",
+        "proc-macro",
+        "visit-mut"
+      ],
+      "target_triple": "x86_64-pc-windows-msvc",
+      "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
+      "doc_fingerprint": "sha256:7420e8dbc07fd7ca74b6b85641590e9dbc0bb324bd0aefc76342f99cea48d6e0",
+      "reexport_crates": [
+        "proc_macro2"
+      ]
+    },
+    "tracing@0.1.44": {
+      "dir": "crates/tracing/0.1.44/d241f700a1d4",
+      "role": "root",
+      "active": true,
+      "selected_by": "root",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#tracing@0.1.44",
+      "package_name": "tracing",
+      "crate_name": "tracing",
+      "version": "0.1.44",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "resolved_features": [
+        "attributes",
+        "default",
+        "std",
+        "tracing-attributes"
+      ],
+      "target_triple": "x86_64-pc-windows-msvc",
+      "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
+      "doc_fingerprint": "sha256:551d0ed0931ce88a7b001d38d4d00ca84a3da7c7cffb9a39fd2dfb3eb2eae440",
+      "reexport_crates": [
+        "tracing_attributes",
+        "tracing_core"
+      ]
+    },
+    "tracing_attributes@0.1.31": {
+      "dir": "crates/tracing_attributes/0.1.31/20cbbfd38fbc",
+      "role": "dep",
+      "active": true,
+      "selected_by": "all",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#tracing-attributes@0.1.31",
+      "package_name": "tracing-attributes",
+      "crate_name": "tracing_attributes",
+      "version": "0.1.31",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "resolved_features": [],
+      "target_triple": "x86_64-pc-windows-msvc",
+      "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
+      "doc_fingerprint": "sha256:2d1b09458073cd9e99506cd237c0345aab4afd7cfdfb51d6964e4cc2f336ef56",
+      "reexport_crates": []
+    },
+    "tracing_core@0.1.36": {
+      "dir": "crates/tracing_core/0.1.36/2478448216ce",
+      "role": "dep",
+      "active": true,
+      "selected_by": "all",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#tracing-core@0.1.36",
+      "package_name": "tracing-core",
+      "crate_name": "tracing_core",
+      "version": "0.1.36",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "resolved_features": [
+        "once_cell",
+        "std"
+      ],
+      "target_triple": "x86_64-pc-windows-msvc",
+      "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
+      "doc_fingerprint": "sha256:870c61922d3e9930eaa557a371169bfe238443a3c401411a813642cba54c5d50",
+      "reexport_crates": []
+    },
+    "unicode_ident@1.0.27": {
+      "dir": "crates/unicode_ident/1.0.27/20cbbfd38fbc",
+      "role": "dep",
+      "active": true,
+      "selected_by": "all",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#unicode-ident@1.0.27",
+      "package_name": "unicode-ident",
+      "crate_name": "unicode_ident",
+      "version": "1.0.27",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "resolved_features": [],
+      "target_triple": "x86_64-pc-windows-msvc",
+      "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
+      "doc_fingerprint": "sha256:92202f8dc4c88ddd8755c69c02e75d01f52af4b77fa7565ed9b9bd5da9ea1dbe",
+      "reexport_crates": []
+    }
+  }
+}
