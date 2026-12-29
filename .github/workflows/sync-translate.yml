@@ -21,9 +21,9 @@ env:
   RUSTDOCTOR_REF: 063c60f34941087f82f7a224fc9673184de2b241
   PATCHED_RUSTDOC_URL: https://github.com/SandmeyerX/rust/releases/download/rustdoc-20261228/rustdoc-x86_64-unknown-linux-gnu-20261228.tar.xz
   RUST_TOOLCHAIN: nightly-2026-11-20
-  TRANSLATION_BACKEND: openai
-  TRANSLATION_MODEL: REPLACE_WITH_PINNED_TRANSLATION_MODEL
-  TRANSLATION_LIMIT: "200"
+  # Translation endpoint/model are configured as repository Actions variables
+  # (TRANSLATION_ENDPOINT, TRANSLATION_MODEL, optional TRANSLATION_BACKEND and
+  # TRANSLATION_LIMIT). The optional API key is the OPENAI_API_KEY secret.
 
 jobs:
   # Acquires sources, resolves versions, and generates rustdoc units without
@@ -130,12 +130,30 @@ jobs:
         env:
           RUSTDOCTOR: ${{ github.workspace }}/rustdoctor/target/release/doctor_cli
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TRANSLATION_BACKEND: ${{ vars.TRANSLATION_BACKEND || 'openai' }}
+          TRANSLATION_ENDPOINT: ${{ vars.TRANSLATION_ENDPOINT }}
+          TRANSLATION_MODEL: ${{ vars.TRANSLATION_MODEL }}
+          TRANSLATION_LIMIT: ${{ vars.TRANSLATION_LIMIT || '200' }}
         run: |
           set -euo pipefail
-          "$RUSTDOCTOR" archive translate --archive . \
-            --backend "$TRANSLATION_BACKEND" \
-            --model "$TRANSLATION_MODEL" \
+          if [ -z "$TRANSLATION_ENDPOINT" ]; then
+            echo "missing repository variable TRANSLATION_ENDPOINT" >&2
+            exit 1
+          fi
+          if [ "$TRANSLATION_BACKEND" != "hy2-mt" ] && [ -z "$TRANSLATION_MODEL" ]; then
+            echo "missing repository variable TRANSLATION_MODEL" >&2
+            exit 1
+          fi
+          args=(
+            archive translate --archive .
+            --backend "$TRANSLATION_BACKEND"
+            --endpoint "$TRANSLATION_ENDPOINT"
             --limit "$TRANSLATION_LIMIT"
+          )
+          if [ -n "$TRANSLATION_MODEL" ]; then
+            args+=(--model "$TRANSLATION_MODEL")
+          fi
+          "$RUSTDOCTOR" "${args[@]}"
 
       - name: Stage translated archive data
         run: |
