@@ -4,7 +4,7 @@ Rust crate 中文文档归档仓库。共享的 units、自动翻译和人工审
 
 - **在线站点**：https://sandmeyerx.github.io/rustdocs-zh/
 - **仓库**：https://github.com/SandmeyerX/rustdocs-zh
-- **构建工具**：[SandmeyerX/rustdoctor](https://github.com/SandmeyerX/rustdoctor)（固定提交 `063c60f34941087f82f7a224fc9673184de2b241`）
+- **构建工具**：[SandmeyerX/rustdoctor](https://github.com/SandmeyerX/rustdoctor)（固定提交 `9938ab1952cb7169c8bb867a52ae7755c5c8492a`）
 - **补丁版 rustdoc**：`rustdoc-20261228` release（Linux CI 使用 `rustdoc-x86_64-unknown-linux-gnu-20261228.tar.xz`）
 - **CI Rust 工具链**：`nightly-2026-11-20`
 
@@ -50,7 +50,7 @@ Rust crate 中文文档归档仓库。共享的 units、自动翻译和人工审
 
 ```bash
 git clone https://github.com/SandmeyerX/rustdoctor.git ../rustdoctor
-git -C ../rustdoctor checkout 063c60f34941087f82f7a224fc9673184de2b241
+git -C ../rustdoctor checkout 9938ab1952cb7169c8bb867a52ae7755c5c8492a
 cargo build --release --locked --manifest-path ../rustdoctor/Cargo.toml -p doctor_cli
 export DOCTOR="$PWD/../rustdoctor/target/release/doctor_cli"   # Windows: doctor_cli.exe
 ```
@@ -202,7 +202,7 @@ gh variable set TRANSLATION_LIMIT --repo SandmeyerX/rustdocs-zh --body "200"
 
 1. 在 `SandmeyerX/rustdoctor` 提交并推送新版本，创建 tag 或记录提交 SHA。
 2. 同时更新三个 workflow 中的环境变量：
-   - `RUSTDOCTOR_REF`：rustdoctor 的不可变 tag 或 commit SHA；当前为 `063c60f34941087f82f7a224fc9673184de2b241`。
+   - `RUSTDOCTOR_REF`：rustdoctor 的不可变 tag 或 commit SHA；当前为 `9938ab1952cb7169c8bb867a52ae7755c5c8492a`。
    - `PATCHED_RUSTDOC_URL`：对应平台的补丁版 `rustdoc` release 资产地址；当前为 `rustdoc-20261228` 的 Linux xz 包。
    - 如有需要更新 `RUST_TOOLCHAIN`（三处应保持一致）。
 3. 因为修改 workflow 文件本身不在 `deploy-pages.yml` 的 `paths` 过滤范围内，提交后如要立即验证，执行：

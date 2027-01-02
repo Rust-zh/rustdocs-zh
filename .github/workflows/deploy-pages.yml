@@ -30,7 +30,7 @@ concurrency:
 env:
   RUSTDOCTOR_REPOSITORY: SandmeyerX/rustdoctor
   # Pin both references to immutable tags or commit SHAs in the archive repo.
-  RUSTDOCTOR_REF: 063c60f34941087f82f7a224fc9673184de2b241
+  RUSTDOCTOR_REF: 9938ab1952cb7169c8bb867a52ae7755c5c8492a
   PATCHED_RUSTDOC_URL: https://github.com/SandmeyerX/rust/releases/download/rustdoc-20261228/rustdoc-x86_64-unknown-linux-gnu-20261228.tar.xz
   RUST_TOOLCHAIN: nightly-2026-11-20
 
@@ -41,13 +41,13 @@ jobs:
       contents: read
     steps:
       - name: Checkout archive repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: archive
           persist-credentials: false
 
       - name: Checkout pinned rustdoctor
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ env.RUSTDOCTOR_REPOSITORY }}
           ref: ${{ env.RUSTDOCTOR_REF }}
@@ -76,7 +76,7 @@ jobs:
           echo "RUSTDOCTOR_PATCHED_RUSTDOC=$RUSTDOC_BIN" >> "$GITHUB_ENV"
 
       - name: Restore crate source cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             archive/target/crate-cache
@@ -86,7 +86,7 @@ jobs:
             archive-crates-${{ runner.os }}-
 
       - name: Cache per-crate HTML by fingerprint
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: archive/target/site-cache
           key: archive-site-${{ runner.os }}-${{ hashFiles('archive/catalog.toml', 'archive/projects/*/manifest.json', 'archive/projects/*/Cargo.lock', 'archive/crates/**/units.jsonl', 'archive/crates/**/auto.jsonl', 'archive/manual/**/*.jsonl') }}-${{ env.RUSTDOCTOR_REF }}
@@ -95,7 +95,7 @@ jobs:
 
       - name: Configure GitHub Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Build site and run check-html
         working-directory: archive
@@ -109,7 +109,7 @@ jobs:
             --base-path "${{ steps.pages.outputs.base_path }}"
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: archive/site
 
@@ -125,4 +125,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
