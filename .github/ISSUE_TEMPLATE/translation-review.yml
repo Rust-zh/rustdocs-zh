@@ -1,0 +1,72 @@
+name: 译文修订
+description: 提交人工译文修订、接受自动译文或清除人工覆盖，bot 会自动创建修改 manual/ 的 PR。
+title: "[译文修订] "
+labels:
+  - translation-review
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交后，维护者会在 issue 评论 `/approve` 批准；bot 会自动添加 `approved` 标签并处理。
+        如果定位到多个条目，bot 会评论候选列表，请回复 `/choose <编号>` 选择。
+        如果修改了 issue 内容，bot 会重新处理并更新同一个 `review/issue-<编号>` PR。
+  - type: dropdown
+    id: action
+    attributes:
+      label: 操作类型
+      description: 选择要执行的 manual 记录操作
+      options:
+        - 提交/覆盖人工译文
+        - 接受当前自动译文
+        - 清除人工覆盖
+    validations:
+      required: true
+  - type: input
+    id: page_url
+    attributes:
+      label: 文档页面 URL
+      description: 可选。粘贴中文文档页面地址，bot 会尝试自动解析 crate、版本和条目；支持 .../docs/<crate>/<version|latest>/...
+      placeholder: https://rust-zh.github.io/rustdocs-zh/docs/...
+  - type: input
+    id: root
+    attributes:
+      label: root
+      description: 可选。catalog 中的 root 名称，如 tracing；留空时自动推断
+      placeholder: tracing
+  - type: input
+    id: crate
+    attributes:
+      label: crate
+      description: 可选。crate 名称或 name@version，如 tracing_core；留空时从 URL 或条目路径推断
+      placeholder: tracing_core
+  - type: input
+    id: item
+    attributes:
+      label: 条目路径或 item_id
+      description: 可选。Rust 文档路径或 item_id；与文档页面 URL 至少填写一项
+      placeholder: tracing::span::Span::enter
+  - type: input
+    id: kind
+    attributes:
+      label: kind
+      description: 可选。条目路径匹配多个条目时填写，如 function / struct / method / field / variant / trait / module
+      placeholder: function
+  - type: textarea
+    id: translation
+    attributes:
+      label: 新译文
+      description: 操作类型为“提交/覆盖人工译文”时必填；内容会原样写入 manual，请不要包含原文片段。若译文包含以 ### 开头的行，请改用 #### 或更低级标题。
+    validations:
+      required: false
+  - type: input
+    id: note
+    attributes:
+      label: 备注
+      description: 可选。写入 manual 记录的 note 字段，例如校对依据或参考链接
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我确认这是对译文的人工修订，并了解 bot 只会修改 manual/ 数据。
+          required: true

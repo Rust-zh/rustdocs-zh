@@ -1,0 +1,123 @@
+# Process translation-review Issue Form submissions into a PR that only edits manual/.
+# Copy to .github/workflows/translation-issue.yml in the archive repository,
+# together with .github/ISSUE_TEMPLATE/translation-review.yml and
+# .github/scripts/translation_issue.py.
+name: translation-issue
+
+on:
+  issues:
+    types: [opened, edited, labeled, reopened]
+  issue_comment:
+    types: [created]
+
+# Least privilege by default; only the apply job gets write permissions.
+permissions:
+  contents: read
+
+# Serialize updates for the same issue so the issue body and /choose comments
+# cannot race while a PR branch is being updated.
+concurrency:
+  group: translation-issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+env:
+  RUSTDOCTOR_REPOSITORY: SandmeyerX/rustdoctor
+  # Pin both references to immutable tags or commit SHAs in the archive repo.
+  RUSTDOCTOR_REF: 9938ab1952cb7169c8bb867a52ae7755c5c8492a
+  RUST_TOOLCHAIN: nightly-2026-11-20
+  ISSUE_FORM_LABEL: translation-review
+  APPROVED_LABEL: approved
+
+jobs:
+  # Read-only authorization and event classification. The write-enabled apply
+  # job runs separately and treats issue/comment text strictly as data.
+  gate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      action: ${{ steps.decide.outputs.action }}
+      selection: ${{ steps.decide.outputs.selection }}
+    steps:
+      - name: Checkout archive repository
+        uses: actions/checkout@v7
+        with:
+          path: archive
+          persist-credentials: false
+
+      - name: Decide whether to process the issue event
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_FORM_LABEL: ${{ env.ISSUE_FORM_LABEL }}
+          APPROVED_LABEL: ${{ env.APPROVED_LABEL }}
+        run: |
+          set -euo pipefail
+          python3 archive/.github/scripts/translation_issue.py gate
+
+  apply:
+    needs: gate
+    if: needs.gate.outputs.action != 'ignore'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Checkout archive repository
+        uses: actions/checkout@v7
+        with:
+          path: archive
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Checkout pinned rustdoctor
+        if: needs.gate.outputs.action == 'apply' || needs.gate.outputs.action == 'approve'
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.RUSTDOCTOR_REPOSITORY }}
+          ref: ${{ env.RUSTDOCTOR_REF }}
+          path: rustdoctor
+          persist-credentials: false
+
+      - name: Install pinned Rust toolchain
+        if: needs.gate.outputs.action == 'apply' || needs.gate.outputs.action == 'approve'
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+
+      - name: Restore rustdoctor build cache
+        if: needs.gate.outputs.action == 'apply' || needs.gate.outputs.action == 'approve'
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            rustdoctor/target
+          key: rustdoctor-cli-${{ runner.os }}-${{ hashFiles('rustdoctor/Cargo.lock') }}-${{ env.RUSTDOCTOR_REF }}
+          restore-keys: |
+            rustdoctor-cli-${{ runner.os }}-${{ hashFiles('rustdoctor/Cargo.lock') }}-
+
+      - name: Build rustdoctor CLI
+        if: needs.gate.outputs.action == 'apply' || needs.gate.outputs.action == 'approve'
+        working-directory: rustdoctor
+        run: cargo build --release --locked -p doctor_cli
+
+      - name: Configure git bot identity
+        run: |
+          git -C archive config user.name "github-actions[bot]"
+          git -C archive config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Process translation-review issue
+        working-directory: archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUSTDOCTOR: ${{ github.workspace }}/rustdoctor/target/release/doctor_cli
+          ISSUE_FORM_LABEL: ${{ env.ISSUE_FORM_LABEL }}
+          APPROVED_LABEL: ${{ env.APPROVED_LABEL }}
+          GATE_ACTION: ${{ needs.gate.outputs.action }}
+          GATE_SELECTION: ${{ needs.gate.outputs.selection }}
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/translation_issue.py apply
