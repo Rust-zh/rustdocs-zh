@@ -29,9 +29,9 @@
       "version": "0.10.3",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "resolved_features": [],
-      "target_triple": "x86_64-pc-windows-msvc",
+      "target_triple": "x86_64-unknown-linux-gnu",
       "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
-      "doc_fingerprint": "sha256:6b52658446e3077f6add24c87cde12c74b6ea49c8c08e7542938f2407f34c114",
+      "doc_fingerprint": "sha256:e43c252b943aac58b0d711d807461cd35c79a9370d5049050b41403007ed6c95",
       "reexport_crates": [
         "zeroize"
       ]
@@ -49,9 +49,9 @@
       "resolved_features": [
         "alloc"
       ],
-      "target_triple": "x86_64-pc-windows-msvc",
+      "target_triple": "x86_64-unknown-linux-gnu",
       "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
-      "doc_fingerprint": "sha256:5ef59b89807782e344cc612ea3f9c436e3c55dafcbd0dbf4be585386d751bc5e",
+      "doc_fingerprint": "sha256:a6f01f46654c17380303bff7bf0177a646e412eb5dde4ff3d9f5b8cb6481ee93",
       "reexport_crates": []
     }
   }

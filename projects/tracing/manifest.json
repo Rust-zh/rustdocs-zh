@@ -37,9 +37,9 @@
         "race",
         "std"
       ],
-      "target_triple": "x86_64-pc-windows-msvc",
+      "target_triple": "x86_64-unknown-linux-gnu",
       "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
-      "doc_fingerprint": "sha256:867c02dafec448b8cbf42e8aefcd44ec3f137d278f0096981db189c8a05ea560",
+      "doc_fingerprint": "sha256:b2178bcaaf4d65727da177371c001b74088b7482f69ee7222b7bd3d1955150f1",
       "reexport_crates": []
     },
     "pin_project_lite@0.2.17": {
@@ -53,9 +53,9 @@
       "version": "0.2.17",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "resolved_features": [],
-      "target_triple": "x86_64-pc-windows-msvc",
+      "target_triple": "x86_64-unknown-linux-gnu",
       "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
-      "doc_fingerprint": "sha256:2f6e366e3b6f7b9c78291fe97a3f0ba8e8200394418ded2e6a05b28b8f395214",
+      "doc_fingerprint": "sha256:de83128385fac63caad5704b70b7c1de6f6fd951b70ffa312c8bde7f1b1ca73d",
       "reexport_crates": []
     },
     "proc_macro2@1.0.107": {
@@ -72,9 +72,9 @@
         "default",
         "proc-macro"
       ],
-      "target_triple": "x86_64-pc-windows-msvc",
+      "target_triple": "x86_64-unknown-linux-gnu",
       "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
-      "doc_fingerprint": "sha256:317d6f82a3ceb8bdfd4f2caa27e84a3506d0a94dacdd4313b3194c37f5beaef1",
+      "doc_fingerprint": "sha256:f08297e9574acc287493cf318c9b2ba88a5af47e65577c5b93f6ddf451afcb95",
       "reexport_crates": []
     },
     "quote@1.0.47": {
@@ -91,9 +91,9 @@
         "default",
         "proc-macro"
       ],
-      "target_triple": "x86_64-pc-windows-msvc",
+      "target_triple": "x86_64-unknown-linux-gnu",
       "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
-      "doc_fingerprint": "sha256:86c9364771db0e08b676528acffc8b906c94d98516c625bec0f235255e36d85a",
+      "doc_fingerprint": "sha256:9d4c7f8899d518283c7f8f32e93686d17f826b1e018b0959b2c3aebd028cb3cf",
       "reexport_crates": []
     },
     "syn@2.0.119": {
@@ -115,9 +115,9 @@
         "proc-macro",
         "visit-mut"
       ],
-      "target_triple": "x86_64-pc-windows-msvc",
+      "target_triple": "x86_64-unknown-linux-gnu",
       "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
-      "doc_fingerprint": "sha256:7420e8dbc07fd7ca74b6b85641590e9dbc0bb324bd0aefc76342f99cea48d6e0",
+      "doc_fingerprint": "sha256:0b92a221724bd1acf055cdb5247220af48d111723b0ef6ee96bfa9063382e464",
       "reexport_crates": [
         "proc_macro2"
       ]
@@ -138,9 +138,9 @@
         "std",
         "tracing-attributes"
       ],
-      "target_triple": "x86_64-pc-windows-msvc",
+      "target_triple": "x86_64-unknown-linux-gnu",
       "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
-      "doc_fingerprint": "sha256:551d0ed0931ce88a7b001d38d4d00ca84a3da7c7cffb9a39fd2dfb3eb2eae440",
+      "doc_fingerprint": "sha256:7ad593d26a147cdf962d9d10e868381b66598a80ce8d605d207c8306c20a8e43",
       "reexport_crates": [
         "tracing_attributes",
         "tracing_core"
@@ -157,9 +157,9 @@
       "version": "0.1.31",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "resolved_features": [],
-      "target_triple": "x86_64-pc-windows-msvc",
+      "target_triple": "x86_64-unknown-linux-gnu",
       "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
-      "doc_fingerprint": "sha256:2d1b09458073cd9e99506cd237c0345aab4afd7cfdfb51d6964e4cc2f336ef56",
+      "doc_fingerprint": "sha256:c371d24cc99b7dd482ea3de09d70077d79658f1fa724de043dce3c5c2b5f7d56",
       "reexport_crates": []
     },
     "tracing_core@0.1.36": {
@@ -176,9 +176,9 @@
         "once_cell",
         "std"
       ],
-      "target_triple": "x86_64-pc-windows-msvc",
+      "target_triple": "x86_64-unknown-linux-gnu",
       "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
-      "doc_fingerprint": "sha256:870c61922d3e9930eaa557a371169bfe238443a3c401411a813642cba54c5d50",
+      "doc_fingerprint": "sha256:08de9583bdc090c5c9c973d7741cd0cd65c4b563712d5fc26a6d4a773c5a9f81",
       "reexport_crates": []
     },
     "unicode_ident@1.0.27": {
@@ -192,9 +192,9 @@
       "version": "1.0.27",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "resolved_features": [],
-      "target_triple": "x86_64-pc-windows-msvc",
+      "target_triple": "x86_64-unknown-linux-gnu",
       "rustdoc_version": "rustdoc 1.102.0-nightly (6905905bb 2026-11-19)",
-      "doc_fingerprint": "sha256:92202f8dc4c88ddd8755c69c02e75d01f52af4b77fa7565ed9b9bd5da9ea1dbe",
+      "doc_fingerprint": "sha256:27734f3d3b6cb2525df1befbf4dce95ddb573cd9d5975530f912e1d90ae10da0",
       "reexport_crates": []
     }
   }
